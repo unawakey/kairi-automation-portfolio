@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="Kairi Buen’s n8n, integration, deployment, and documentation work on Orkestra during her Filzof Innovations internship.">
+  <title>Orkestra Case Study | Kairi Buen</title>
+  <link rel="icon" href="../assets/terminal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" id="top">
+    <a class="wordmark" href="../index.html" aria-label="Kairi Buen, home"><span class="terminal-icon" aria-hidden="true"></span>Kairi Buen</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a class="nav-contact" href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a class="text-link back-link" href="../index.html#work">All projects</a>
+    <header class="case-header">
+      <p class="eyebrow">Team project <span aria-hidden="true">/</span> Filzof Innovations</p>
+      <h1>Orkestra</h1>
+      <p class="intro">A team-built platform for generating, reviewing, and scheduling social posts, with publishing workflows for Facebook and Instagram.</p>
+      <ul class="tech-list" aria-label="Team project technologies">
+        <li>n8n</li><li>Next.js</li><li>Supabase</li><li>Cloudflare Workers AI</li><li>Meta Graph API</li><li>Docker Compose</li>
+      </ul>
+    </header>
+
+    <section class="case-section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">From topic to scheduled post</h2>
+      <dl class="evidence-list">
+        <div><dt>Generate the draft</dt><dd>The dashboard forwards a topic to n8n. The caption workflow uses Groq, with Tavily available for research, then saves drafts in Supabase for review.</dd></div>
+        <div><dt>Attach the image</dt><dd>A separate n8n workflow builds a visual prompt and calls Cloudflare Workers AI. The dashboard stores the resulting image in Supabase Storage and attaches it to the post.</dd></div>
+        <div><dt>Approve and schedule</dt><dd>A reviewer selects platforms and approves the draft. The app records the scheduled post and creates a pending publishing target for each selected platform.</dd></div>
+        <div><dt>Publish and track status</dt><dd>The Instagram workflow export checks for due targets, creates and publishes a media container through the Meta Graph API, and records the target outcome. A separate export handles Facebook. Live end-to-end publishing evidence is pending.</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" aria-labelledby="contributions-title">
+      <p class="eyebrow">AI Automation Developer Intern <span aria-hidden="true">/</span> Feb–May 2026</p>
+      <h2 id="contributions-title">My internship work</h2>
+      <dl class="evidence-list">
+        <div><dt>Workflows and integrations</dt><dd>I worked on n8n workflows and external API integrations and tested workflow functionality.</dd></div>
+        <div><dt>Deployment support</dt><dd>I supported Docker Compose setup and AWS EC2 test deployments and troubleshot dependency and configuration issues on Linux.</dd></div>
+        <div><dt>Handover</dt><dd>I worked on setup, user, and technical documentation, tracked tasks in Jira, and participated in weekly demos.</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Workflow evidence</h2>
+      <div class="evidence-gallery">
+        <figure class="evidence-shot">
+          <div class="media-placeholder">Screenshot pending</div>
+          <figcaption><strong>Generated draft in review</strong>The dashboard with a sample caption, attached image, and review status.</figcaption>
+        </figure>
+        <figure class="evidence-shot">
+          <div class="media-placeholder">Screenshot pending</div>
+          <figcaption><strong>Approval and scheduling</strong>The same sample post in the queue with its selected targets and scheduled time visible.</figcaption>
+        </figure>
+        <figure class="evidence-shot evidence-shot-wide">
+          <div class="media-placeholder">Screenshot pending</div>
+          <figcaption><strong>n8n workflow</strong>A readable crop of the nodes for one stage, such as caption generation or image generation.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="verification-title">
+      <h2 id="verification-title">Setup and verification</h2>
+      <p>The repository defines a Docker Compose stack for the dashboard, self-hosted n8n, PostgreSQL, and workflow imports. It also contains a dry-run script for selective platform approval and a simulated partial publishing failure. The checked-in exports use schedules, while the app also has a webhook publishing route. The deployed path, a recorded test result, and outcome metrics are pending.</p>
+    </section>
+    <div class="case-next"><a class="text-link" href="lead-entry.html">Next project: Lead Entry Automation</a></div>
+  </main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Kairi Buen</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
