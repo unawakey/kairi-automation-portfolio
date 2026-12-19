@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4eb">
-  <meta name="description" content="Kairi Buen’s n8n, integration, deployment, and documentation work on Orkestra during her Filzof Innovations internship.">
+  <meta name="theme-color" content="#f1f7f7">
+  <meta name="description" content="Orkestra is Kairi Buen’s solo internship project at Filzof Innovations for generating, reviewing, and scheduling social posts.">
   <title>Orkestra Case Study | Kairi Buen</title>
   <link rel="icon" href="../assets/terminal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
@@ -22,54 +22,88 @@
   <main class="wrap case-page" id="main" tabindex="-1">
     <a class="text-link back-link" href="../index.html#work">All projects</a>
     <header class="case-header">
-      <p class="eyebrow">Team project <span aria-hidden="true">/</span> Filzof Innovations</p>
+      <p class="eyebrow">Solo project <span aria-hidden="true">/</span> Filzof Innovations internship</p>
       <h1>Orkestra</h1>
-      <p class="intro">A team-built platform for generating, reviewing, and scheduling social posts, with publishing workflows for Facebook and Instagram.</p>
-      <ul class="tech-list" aria-label="Team project technologies">
-        <li>n8n</li><li>Next.js</li><li>Supabase</li><li>Cloudflare Workers AI</li><li>Meta Graph API</li><li>Docker Compose</li>
+      <p class="intro">I built Orkestra during my internship at Filzof Innovations. It generates social posts, lets users review and schedule them, and includes publishing workflows for Facebook and Instagram.</p>
+      <ul class="tech-list" aria-label="Tools used during the internship">
+        <li>n8n</li><li>External APIs</li><li>Docker Compose</li><li>AWS EC2</li><li>Linux</li>
       </ul>
     </header>
 
     <section class="case-section" aria-labelledby="workflow-title">
       <h2 id="workflow-title">From topic to scheduled post</h2>
-      <dl class="evidence-list">
-        <div><dt>Generate the draft</dt><dd>The dashboard forwards a topic to n8n. The caption workflow uses Groq, with Tavily available for research, then saves drafts in Supabase for review.</dd></div>
-        <div><dt>Attach the image</dt><dd>A separate n8n workflow builds a visual prompt and calls Cloudflare Workers AI. The dashboard stores the resulting image in Supabase Storage and attaches it to the post.</dd></div>
-        <div><dt>Approve and schedule</dt><dd>A reviewer selects platforms and approves the draft. The app records the scheduled post and creates a pending publishing target for each selected platform.</dd></div>
-        <div><dt>Publish and track status</dt><dd>The Instagram workflow export checks for due targets, creates and publishes a media container through the Meta Graph API, and records the target outcome. A separate export handles Facebook. Live end-to-end publishing evidence is pending.</dd></div>
-      </dl>
+      <p>Preparing a social post means writing the caption, creating an image, and getting both ready for each platform. Orkestra brings those steps together in a workflow that generates drafts and publishes to Facebook and Instagram.</p>
+      <figure class="workflow-diagram">
+        <img src="../assets/orkestra-workflow.svg" width="480" height="108" alt="Generate a caption and image, review and schedule the draft, then publish to the selected platforms, Facebook and Instagram.">
+      </figure>
+      <p>I used n8n and external APIs to connect stages of the workflow. Draft review gives the operator a chance to check the post before it is scheduled.</p>
     </section>
 
     <section class="case-section" aria-labelledby="contributions-title">
       <p class="eyebrow">AI Automation Developer Intern <span aria-hidden="true">/</span> Feb–May 2026</p>
       <h2 id="contributions-title">My internship work</h2>
       <dl class="evidence-list">
-        <div><dt>Workflows and integrations</dt><dd>I worked on n8n workflows and external API integrations and tested workflow functionality.</dd></div>
-        <div><dt>Deployment support</dt><dd>I supported Docker Compose setup and AWS EC2 test deployments and troubleshot dependency and configuration issues on Linux.</dd></div>
-        <div><dt>Handover</dt><dd>I worked on setup, user, and technical documentation, tracked tasks in Jira, and participated in weekly demos.</dd></div>
+        <div><dt>Workflows and integrations</dt><dd>I built and tested the n8n workflows and integrated the external APIs.</dd></div>
+        <div><dt>Deployment support</dt><dd>I configured Docker Compose, ran AWS EC2 test deployments, and troubleshot dependency and configuration issues on Linux.</dd></div>
+        <div><dt>Handover</dt><dd>I wrote the setup, user, and technical documentation, tracked tasks in Jira, and participated in weekly demos.</dd></div>
       </dl>
     </section>
 
     <section class="case-section" id="evidence" aria-labelledby="evidence-title">
       <h2 id="evidence-title">Workflow evidence</h2>
+      <p>My user guide walks through how to generate posts in Orkestra, with dashboard screenshots. <a class="text-link" href="https://app.notion.com/p/3-Social-Media-Management-35ab14d3d55780aeb2eacc6abddf106a">Read the social media management guide</a>.</p>
       <div class="evidence-gallery">
         <figure class="evidence-shot">
-          <div class="media-placeholder">Screenshot pending</div>
-          <figcaption><strong>Generated draft in review</strong>The dashboard with a sample caption, attached image, and review status.</figcaption>
+          <img src="../assets/media/orkestra-queue.webp" width="1153" height="371" loading="lazy"
+            alt="Orkestra queue showing a draft in Review, an Instagram post scheduled for May 30, and a failed post.">
+          <figcaption><strong>Post queue</strong>Drafts wait for approval in Review. Scheduled posts show their target and posting time. Failed posts stay visible in the queue.</figcaption>
         </figure>
         <figure class="evidence-shot">
-          <div class="media-placeholder">Screenshot pending</div>
-          <figcaption><strong>Approval and scheduling</strong>The same sample post in the queue with its selected targets and scheduled time visible.</figcaption>
+          <img src="../assets/media/orkestra-history.webp" width="1140" height="232" loading="lazy"
+            alt="The Orkestra History tab showing Cloud Collaboration with a Posted status and a timestamp.">
+          <figcaption><strong>Publishing history</strong>The History tab shows the post’s status and when it was published.</figcaption>
         </figure>
-        <figure class="evidence-shot evidence-shot-wide">
-          <div class="media-placeholder">Screenshot pending</div>
-          <figcaption><strong>n8n workflow</strong>A readable crop of the nodes for one stage, such as caption generation or image generation.</figcaption>
+      </div>
+    </section>
+    <section class="case-section" id="n8n-workflows" aria-labelledby="n8n-workflows-title">
+      <h2 id="n8n-workflows-title">Inside the n8n workflows</h2>
+      <div class="evidence-gallery">
+        <figure class="evidence-shot">
+          <img src="../assets/orkestra-ai.png" width="2454" height="1558" loading="lazy"
+            alt="n8n canvas showing a chat trigger, an AI agent connected to Groq and Tavily, JSON parsing, and a loop that saves drafts to Supabase.">
+          <figcaption>
+            <strong>Draft generation</strong>
+            A Groq-powered agent can use Tavily Search. The workflow parses the agent’s JSON output and saves each draft to Supabase for review.
+            <a class="text-link" href="../assets/orkestra-ai.png">View full-size draft workflow</a>
+          </figcaption>
+        </figure>
+        <figure class="evidence-shot">
+          <img src="../assets/instagram-publish.png" width="2452" height="1562" loading="lazy"
+            alt="n8n canvas showing a schedule trigger, a loop over ready posts, Instagram media creation and publishing, and posted and failed status branches.">
+          <figcaption>
+            <strong>Instagram publishing</strong>
+            A scheduled workflow picks up ready posts, checks for an image, and uses the Meta Graph API to create and publish the media. It includes branches for marking posts as posted or failed.
+            <a class="text-link" href="../assets/instagram-publish.png">View full-size Instagram workflow</a>
+          </figcaption>
+        </figure>
+        <figure class="evidence-shot">
+          <img src="../assets/filzof-facebook-chatbot.png" width="2454" height="1544" loading="lazy"
+            alt="n8n canvas showing Messenger webhooks, message batching, an AI agent, and a lead capture branch with email notifications.">
+          <figcaption>
+            <strong>Facebook Messenger lead capture</strong>
+            A webhook receives Messenger events. The workflow batches messages for an AI agent and, when it detects a lead, saves it and sends follow-up emails.
+            <a class="text-link" href="../assets/filzof-facebook-chatbot.png">View full-size Messenger workflow</a>
+          </figcaption>
         </figure>
       </div>
     </section>
     <section class="case-section" aria-labelledby="verification-title">
       <h2 id="verification-title">Setup and verification</h2>
-      <p>The repository defines a Docker Compose stack for the dashboard, self-hosted n8n, PostgreSQL, and workflow imports. It also contains a dry-run script for selective platform approval and a simulated partial publishing failure. The checked-in exports use schedules, while the app also has a webhook publishing route. The deployed path, a recorded test result, and outcome metrics are pending.</p>
+      <dl class="evidence-list">
+        <div><dt>Deployment challenge</dt><dd>I troubleshot Linux dependency and configuration issues while supporting Docker Compose setup and EC2 test deployments.</dd></div>
+        <div><dt>Testing</dt><dd>I tested workflow functionality during the internship. A shareable test record and live end-to-end publishing evidence are pending.</dd></div>
+        <div><dt>Results</dt><dd>Publishing metrics and measured time savings are pending.</dd></div>
+      </dl>
     </section>
     <div class="case-next"><a class="text-link" href="lead-entry.html">Next project: Lead Entry Automation</a></div>
   </main>

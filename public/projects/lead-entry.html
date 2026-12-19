@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4eb">
-  <meta name="description" content="How Kairi Buen connected a Chrome extension, a local Node.js service, and Playwright to fill lead forms from Excel records.">
+  <meta name="theme-color" content="#f1f7f7">
+  <meta name="description" content="How Kairi Buen built a Chrome extension to fill browser lead forms using Google Sheets records. Try the workflow with fictional data.">
   <title>Browser-Based Lead Entry Automation | Kairi Buen</title>
   <link rel="icon" href="../assets/terminal.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/lead-demo.js" defer></script>
+  <script src="../assets/lead-impact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,53 +26,33 @@
     <header class="case-header">
       <p class="eyebrow">Personal project <span aria-hidden="true">/</span> Browser automation</p>
       <h1>Browser-Based Lead Entry Automation</h1>
-      <p class="intro">I built a Chrome extension so my partner could paste a lead record from Excel, pick the contact role, and review a filled form before submitting it.</p>
-      <ul class="tech-list" aria-label="Technologies">
-        <li>Chrome extension</li><li>JavaScript</li><li>Node.js</li><li>Express</li><li>Playwright</li>
-      </ul>
-      <div class="case-jump"><a class="text-link" href="#evidence">See the workflow evidence</a><a class="text-link" href="#demo">Try the browser demo</a></div>
+      <p class="intro">I built a Chrome extension so my partner could paste a lead record from Google Sheets, pick the contact role, and review a filled form before submitting it.</p>
+      <div class="case-jump">
+        <a class="button button-primary" href="#demo">Try the browser demo</a>
+        <a class="button button-outline" href="#impact">Estimate time savings</a>
+      </div>
     </header>
 
     <section class="case-section" aria-labelledby="problem-title">
       <h2 id="problem-title">The problem</h2>
-      <p>Lead information was already in Excel. Getting it into a browser-based system meant switching between the spreadsheet and the form to copy each value into its matching field.</p>
+      <p>Lead information was already in Google Sheets. Getting it into a browser-based system meant switching between the spreadsheet and the form to copy each value into its matching field.</p>
       <dl class="comparison">
-        <div><dt>Before</dt><dd>Open a lead in Excel, then copy and paste the values into the form one field at a time.</dd></div>
-        <div><dt>With the extension</dt><dd>Paste one labeled record, choose <strong>Fill as DON</strong> or <strong>Fill as Admin</strong>, review the filled form, and submit manually.</dd></div>
+        <div><dt>Before</dt><dd>Open a lead in Google Sheets, then copy and paste the values into the form one field at a time.</dd></div>
+        <div><dt>With the extension</dt><dd>Copy the lead record from Google Sheets, paste it into the extension, and review the filled form before submitting.</dd></div>
       </dl>
     </section>
 
     <section class="case-section" aria-labelledby="implementation-title">
       <h2 id="implementation-title">How it works</h2>
-      <ol class="case-flow" aria-label="Lead-entry workflow">
-        <li><strong>Parse.</strong> The extension reads the labeled text and selects the contact for the chosen role.</li>
-        <li><strong>Hand off.</strong> The extension sends a structured record to a local Express service.</li>
-        <li><strong>Fill.</strong> Playwright opens or reuses a browser page, finds the embedded form, and fills its controls.</li>
-      </ol>
+      <figure class="workflow-diagram">
+        <img src="../assets/lead-workflow.svg" width="480" height="108" alt="Copy a record from Google Sheets, paste it into the Chrome extension, then review the filled browser form.">
+      </figure>
       <dl class="evidence-list">
-        <div><dt>Field mapping</dt><dd>Playwright fills facility details, phone, mailing address, bed count, and the selected contact’s name and email. It matches the role dropdown by its visible option text.</dd></div>
-        <div><dt>Review and validation</dt><dd>The extension checks for a facility and the selected contact’s name. The operator reviews the result because a completed fill can still leave fields blank. Both extension buttons leave submission to the operator.</dd></div>
-        <div><dt>Result</dt><dd>One paste and one role selection replace field-by-field entry. Measured time savings are pending.</dd></div>
+        <div><dt>Implementation</dt><dd>The Chrome extension accepts a copied record and fills the corresponding website fields. Libraries and field mapping details are pending source verification.</dd></div>
+        <div><dt>Design decision</dt><dd>The assistant reviews the populated fields before submitting. That creates a checkpoint for errors in the source record or field mapping.</dd></div>
+        <div><dt>Testing</dt><dd>The public demo supports two sample contact roles and reports missing names, facilities, or invalid email addresses. Test results for the original extension are pending.</dd></div>
+        <div><dt>Results</dt><dd>The extension replaces field-by-field copying with one paste per lead. Measured time savings are pending.</dd></div>
       </dl>
-    </section>
-
-    <section class="case-section" id="evidence" aria-labelledby="evidence-title">
-      <h2 id="evidence-title">Workflow evidence</h2>
-      <p>The screenshots will use a fictional lead record and a recreated form.</p>
-      <div class="evidence-gallery">
-        <figure class="evidence-shot">
-          <div class="media-placeholder">Screenshot pending</div>
-          <figcaption><strong>Paste and select a role</strong>The extension popup with one labeled record and both fill options.</figcaption>
-        </figure>
-        <figure class="evidence-shot">
-          <div class="media-placeholder">Screenshot pending</div>
-          <figcaption><strong>Review the completed form</strong>The same fictional record in the recreated form, with the selected role and mapped fields visible.</figcaption>
-        </figure>
-        <figure class="evidence-shot">
-          <div class="media-placeholder">Screenshot pending</div>
-          <figcaption><strong>Handle incomplete input</strong>The extension’s validation message when the selected contact name or facility is missing.</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="case-section demo-section" id="demo" aria-labelledby="demo-title">
@@ -107,6 +88,59 @@ Facility: Cedar Example Care</textarea>
         <p class="demo-status" id="demo-status" role="status"></p>
         <noscript><p class="demo-status">Enable JavaScript to try the sample.</p></noscript>
       </div>
+    </section>
+
+    <section class="case-section" id="impact" aria-labelledby="impact-title">
+      <h2 id="impact-title">Automation impact calculator</h2>
+      <p id="impact-note">The starting numbers are illustrative. Enter your own timings, including any review time, to estimate the impact.</p>
+      <div class="impact-panel">
+        <fieldset id="impact-inputs" aria-describedby="impact-note" disabled>
+          <legend>Time per lead and daily volume</legend>
+          <label for="impact-manual">Manual entry time per lead (seconds)</label>
+          <input id="impact-manual" type="number" min="0" step="any" value="60" required>
+          <label for="impact-automated">Automated entry time per lead (seconds)</label>
+          <input id="impact-automated" type="number" min="0" step="any" value="10" required>
+          <label for="impact-volume">Leads processed per day</label>
+          <input id="impact-volume" type="number" min="0" step="1" value="100" required>
+        </fieldset>
+        <div role="status">
+          <dl class="impact-results">
+            <div>
+              <dt id="impact-daily-label">Daily time saved</dt>
+              <dd id="impact-daily">—</dd>
+            </div>
+            <div>
+              <dt id="impact-percent-label">Time reduction per lead</dt>
+              <dd id="impact-percent">—</dd>
+            </div>
+          </dl>
+          <p id="impact-feedback" hidden></p>
+        </div>
+        <div class="impact-comparison">
+          <h3>Processing time per lead</h3>
+          <dl>
+            <div>
+              <dt>Manual</dt>
+              <dd><progress id="impact-manual-bar" aria-hidden="true" value="0"></progress><span id="impact-manual-time">—</span></dd>
+            </div>
+            <div>
+              <dt>Automated</dt>
+              <dd><progress id="impact-automated-bar" aria-hidden="true" value="0"></progress><span id="impact-automated-time">—</span></dd>
+            </div>
+          </dl>
+        </div>
+        <noscript><p>Enable JavaScript to calculate your estimate.</p></noscript>
+      </div>
+    </section>
+
+    <section class="case-section" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Workflow evidence</h2>
+      <p>The screenshot shows the actual extension popup. The <a href="#demo">interactive demo</a> uses a recreated form to show how the fields fill.</p>
+      <figure class="evidence-shot lead-screenshot">
+        <img src="../assets/media/lead-extension.png" width="788" height="860" loading="lazy"
+          alt="Chrome extension popup showing sample lead data, Fill as DON and Fill as Admin buttons, and an Idle status.">
+        <figcaption>Chrome extension popup showing the sample input format and the two autofill options.</figcaption>
+      </figure>
     </section>
 
     <div class="case-next"><a class="text-link" href="orkestra.html">Next project: Orkestra</a></div>

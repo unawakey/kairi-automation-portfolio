@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 108">
+  <rect x=".5" y=".5" width="479" height="107" rx="4" fill="#e8f1f2" stroke="#bfced1"/>
+  <path d="M148 54h26m-6-5 6 5-6 5m138-5h26m-6-5 6 5-6 5" fill="none" stroke="#21646e" stroke-width="2"/>
+  <rect x="17" y="23" width="130" height="62" rx="3" fill="#fbfdfd" stroke="#69818a"/>
+  <path d="M18 31v-4a3 3 0 0 1 3-3h122a3 3 0 0 1 3 3v4" fill="#b9d4d8"/>
+  <text x="82" y="53" text-anchor="middle" fill="#202b30" font-family="system-ui, sans-serif" font-size="17" font-weight="650">Generate</text>
+  <text x="82" y="72" text-anchor="middle" fill="#4c5d64" font-family="monospace" font-size="11">Caption + image</text>
+  <rect x="175" y="23" width="130" height="62" rx="3" fill="#fbfdfd" stroke="#69818a"/>
+  <path d="M176 31v-4a3 3 0 0 1 3-3h122a3 3 0 0 1 3 3v4" fill="#b9d4d8"/>
+  <text x="240" y="53" text-anchor="middle" fill="#202b30" font-family="system-ui, sans-serif" font-size="17" font-weight="650">Review</text>
+  <text x="240" y="72" text-anchor="middle" fill="#4c5d64" font-family="monospace" font-size="11">Approve + schedule</text>
+  <rect x="333" y="23" width="130" height="62" rx="3" fill="#fbfdfd" stroke="#69818a"/>
+  <path d="M334 31v-4a3 3 0 0 1 3-3h122a3 3 0 0 1 3 3v4" fill="#b9d4d8"/>
+  <text x="398" y="53" text-anchor="middle" fill="#202b30" font-family="system-ui, sans-serif" font-size="17" font-weight="650">Publish</text>
+  <text x="398" y="72" text-anchor="middle" fill="#4c5d64" font-family="monospace" font-size="11">Facebook / IG</text>
+</svg>
