@@ -728,6 +728,36 @@ button:disabled {
   color: var(--ink);
 }
 
+.whatsapp-evidence {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.95fr);
+  align-items: start;
+}
+
+.whatsapp-evidence > :first-child {
+  grid-column: 1 / -1;
+}
+
+.evidence-image-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.evidence-image-link:focus-visible {
+  position: relative;
+  outline-offset: -4px;
+}
+
+.case-list {
+  max-width: 66ch;
+  margin-block: 0;
+  padding-inline-start: 1.4rem;
+  color: var(--muted);
+}
+
+.case-list li + li {
+  margin-top: .35rem;
+}
+
 .case-next {
   border-block: 1px solid var(--rule);
   padding-block: 1rem;
@@ -964,7 +994,8 @@ button:disabled {
   .project-card,
   .about,
   .contact-inner,
-  .demo-panel {
+  .demo-panel,
+  .whatsapp-evidence {
     grid-template-columns: 1fr;
   }
 

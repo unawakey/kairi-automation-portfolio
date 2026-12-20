@@ -6,7 +6,7 @@ I’m Kairi, a recent IT graduate from the Philippines. I build tools, automate 
 
 - **Lead Entry Automation** – I built a Chrome extension that takes a lead record copied from Google Sheets and fills a browser form for review. The portfolio demo uses fictional data and a recreated form.
 - **Orkestra** – I built this during my internship at Filzof Innovations to generate, review, schedule, and publish social posts. The case study includes screenshots of the dashboard and the n8n workflows.
-- **WhatsApp AI Reply & Handoff** – I’m prototyping a workflow that acknowledges incoming messages and sends requests that need judgment to a person.
+- **WhatsApp AI Auto-Response & Human Escalation** – I built and tested a sandbox workflow that replies to WhatsApp inquiries and emails requests that need human review.
 
 I built the portfolio with HTML, CSS, and vanilla JavaScript. The site files are in `public/`.
 

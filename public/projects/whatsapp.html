@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f7f7">
+  <meta name="description" content="Kairi Buen’s working WhatsApp proof of concept sends AI-generated replies and escalates requests for human review by email.">
+  <title>WhatsApp AI Auto-Response &amp; Human Escalation | Kairi Buen</title>
+  <link rel="icon" href="../assets/terminal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" id="top">
+    <a class="wordmark" href="../index.html" aria-label="Kairi Buen, home"><span class="terminal-icon" aria-hidden="true"></span>Kairi Buen</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a class="nav-contact" href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main class="wrap case-page" id="main" tabindex="-1">
+    <a class="text-link back-link" href="../index.html#whatsapp">Back to the workbench</a>
+    <header class="case-header">
+      <p class="eyebrow">Working POC <span aria-hidden="true">/</span> Solo project</p>
+      <h1>WhatsApp AI Auto-Response &amp; Human Escalation</h1>
+      <p class="intro">I built this event-driven prototype in response to a real automation job posting, using free-tier
+        services and a sandbox. It acknowledges client and contractor inquiries with professional AI-generated WhatsApp
+        replies and sends a formatted email when a request needs human judgment.</p>
+      <ul class="tech-list" aria-label="Project technologies">
+        <li>Make.com</li>
+        <li>360dialog WhatsApp Business API Sandbox</li>
+        <li>Gemini 3.5 Flash-Lite</li>
+        <li>OpenAI-compatible Chat Completions API</li>
+        <li>REST APIs and webhooks</li>
+        <li>JSON</li>
+        <li>Gmail</li>
+      </ul>
+    </header>
+
+    <section class="case-section" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Workflow evidence</h2>
+      <p>Select any screenshot to open the full-size image.</p>
+      <div class="evidence-gallery whatsapp-evidence">
+        <figure class="evidence-shot">
+          <a class="evidence-image-link" href="../assets/media/whatsapp/workflow.png">
+            <img src="../assets/media/whatsapp/workflow.png" width="2880" height="1800"
+              alt="Open the full-size Make scenario showing the webhook, AI request, JSON parsing, WhatsApp reply, and Gmail escalation.">
+          </a>
+          <figcaption><strong>Workflow orchestration</strong>Event-driven Make scenario connecting WhatsApp, AI processing, and conditional human escalation.</figcaption>
+        </figure>
+        <figure class="evidence-shot">
+          <a class="evidence-image-link" href="../assets/media/whatsapp/conversation.png">
+            <img src="../assets/media/whatsapp/conversation.png" width="828" height="1792" loading="lazy"
+              alt="Open the full-size WhatsApp conversation showing an acknowledgment and a request for a deadline guarantee.">
+          </a>
+          <figcaption><strong>Live WhatsApp interaction</strong>Actual sandbox messages demonstrating acknowledgment and handling of an unverified deadline request.</figcaption>
+        </figure>
+        <figure class="evidence-shot">
+          <a class="evidence-image-link" href="../assets/media/whatsapp/escalation.png">
+            <img src="../assets/media/whatsapp/escalation.png" width="1138" height="1256" loading="lazy"
+              alt="Open the full-size Gmail escalation email for the deadline request, with personal contact details redacted.">
+          </a>
+          <figcaption><strong>Human escalation</strong>Received email containing the sender, original inquiry, automated response, and reason for escalation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">How it works</h2>
+      <ol class="case-list">
+        <li>A custom Make webhook receives incoming WhatsApp events.</li>
+        <li>A filter accepts inbound text messages and excludes delivery receipts and unsupported message types.</li>
+        <li>Make sends the incoming message to Gemini through an OpenAI-compatible Chat Completions endpoint.</li>
+        <li>Gemini returns a structured JSON decision with <code>reply</code>, <code>escalate</code>, and <code>reason</code>.</li>
+        <li>Make parses the JSON response.</li>
+        <li>The WhatsApp API sends the reply to the sender mapped from the inbound event.</li>
+        <li>When <code>escalate</code> is true, Gmail sends a formatted HTML email for human review.</li>
+      </ol>
+    </section>
+
+    <section class="case-section" aria-labelledby="results-title">
+      <h2 id="results-title">Verified sandbox results</h2>
+      <ul class="case-list">
+        <li>Received incoming WhatsApp messages.</li>
+        <li>Parsed structured AI decisions and delivered generated replies to dynamically mapped recipients.</li>
+        <li>Handled a deadline guarantee request without confirming the deadline.</li>
+        <li>Received the conditional HTML escalation email.</li>
+      </ul>
+    </section>
+
+    <section class="case-section" aria-labelledby="guardrails-title">
+      <h2 id="guardrails-title">Communication guardrails</h2>
+      <p>The prompt asks for professional replies to clients and contractors. It directs Gemini to avoid inventing
+        project statuses, committing to unverified deadlines, or negotiating or granting approvals without authorization.
+        Requests that need human judgment or information the model lacks are flagged for review.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="limitations-title">
+      <h2 id="limitations-title">Known limitations</h2>
+      <ul class="case-list">
+        <li>Testing ran in the sandbox. The workflow has no production deployment.</li>
+        <li>Testing covered Gemini through the compatible endpoint. OpenAI’s own service is untested.</li>
+        <li>Conversations are stateless. Each message is handled independently.</li>
+        <li>Escalation emails go to my inbox to simulate a business representative.</li>
+        <li>Duplicate prevention and automated API failure recovery are unimplemented.</li>
+        <li>Prompt-based guardrails can fail.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <span>© 2026 Kairi Buen</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
